@@ -1,3 +1,3 @@
 export default function RecipePage() {
-  return <div>Recipe Page</div>;
+  return <div>recipe page</div>;
 }

@@ -1,10 +1,1 @@
 @import "tailwindcss";
-
-@layer base {
-  body {
-    @apply selection:bg-black selection:text-white text-sm;
-  }
-  button {
-    @apply px-3 py-1 outline-none border cursor-pointer text-xs;
-  }
-}
