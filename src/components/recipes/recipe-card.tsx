@@ -1,0 +1,20 @@
+import { Recipe } from "@/lib/types";
+import Link from "next/link";
+
+export default function RecipeCard({ recipe }: { recipe: Recipe }) {
+  return (
+    <Link
+      href={`/recipes/${recipe.id}`}
+      className="w-full border border-zinc-200 p-2.5 space-y-2.5 group"
+    >
+      <div className="w-full h-44 overflow-hidden">
+        <img
+          src={recipe.image_url}
+          alt={recipe.name}
+          className="w-full h-full object-cover transition-all ease-in-out duration-1000 group-hover:scale-105"
+        />
+      </div>
+      <p className="text-lg font-semibold tracking-tighter">{recipe.name}</p>
+    </Link>
+  );
+}

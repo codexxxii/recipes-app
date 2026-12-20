@@ -10,6 +10,9 @@ export default function Nav() {
       <Link href="/">
         <Button variant="link">Home</Button>
       </Link>
+      <Link href="/recipes">
+        <Button variant="link">Recipes</Button>
+      </Link>
       <Link href="/categories">
         <Button variant="link">Categories</Button>
       </Link>

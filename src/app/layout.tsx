@@ -22,8 +22,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <ClerkProvider>
       <html lang="en" className={cn("font-normal", googleSans.className)}>
         <body>
-          <header className="w-full h-18 border-b border-b-zinc-100">
-            <MaxWidthWrapper className="h-full px-5 flex justify-between items-center border-x border-x-zinc-100">
+          <header className="w-full h-18 border-b border-b-zinc-200">
+            <MaxWidthWrapper className="h-full px-5 flex justify-between items-center border-x border-x-zinc-200">
               <Link
                 href="/"
                 className="text-2xl font-semibold tracking-tighter"
@@ -33,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Nav />
             </MaxWidthWrapper>
           </header>
-          <MaxWidthWrapper className="min-h-[calc(100vh-72px)] border-x border-x-zinc-100">
+          <MaxWidthWrapper className="min-h-[calc(100vh-72px)] border-x border-x-zinc-200">
             {children}
           </MaxWidthWrapper>
           <Toaster />
