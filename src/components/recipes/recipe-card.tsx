@@ -6,6 +6,7 @@ export default function RecipeCard({ recipe }: { recipe: Recipe }) {
     <Link
       href={`/recipes/${recipe.id}`}
       className="w-full border border-zinc-200 p-2.5 space-y-2.5 group"
+      title={recipe.name}
     >
       <div className="w-full h-44 overflow-hidden">
         <img
@@ -14,7 +15,11 @@ export default function RecipeCard({ recipe }: { recipe: Recipe }) {
           className="w-full h-full object-cover transition-all ease-in-out duration-1000 group-hover:scale-105"
         />
       </div>
-      <p className="text-lg font-semibold tracking-tighter">{recipe.name}</p>
+      <p className="text-lg font-semibold tracking-tighter">
+        {recipe.name.length > 20
+          ? `${recipe.name.slice(0, 19)}...`
+          : recipe.name}
+      </p>
     </Link>
   );
 }

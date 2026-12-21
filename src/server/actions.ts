@@ -9,7 +9,8 @@ import {
   ingredients,
 } from "./db/schema";
 import { db } from "./db";
-import { eq } from "drizzle-orm";
+import { and, desc, eq, exists, ilike, or } from "drizzle-orm";
+import { revalidatePath } from "next/cache";
 
 // Recipes
 export async function getRecipes() {
@@ -53,6 +54,87 @@ export async function getRecipesByCategory(category: string) {
         image_url: true,
       },
     });
+  } catch (error) {
+    console.log(error);
+    throw error;
+  }
+}
+
+export async function getUserRecipes() {
+  const { userId } = await auth();
+
+  try {
+    return await db.query.recipes.findMany({
+      where: eq(recipes.user_id, userId!),
+      orderBy: (recipes, { desc }) => [desc(recipes.created_at)],
+      columns: {
+        id: true,
+        name: true,
+        image_url: true,
+      },
+    });
+  } catch (error) {
+    console.log(error);
+    throw error;
+  }
+}
+
+export async function getRecipesBySearch(query: string) {
+  try {
+    const search = query.trim();
+
+    if (!search) return [];
+
+    const data = await db
+      .select({
+        id: recipes.id,
+        name: recipes.name,
+        image_url: recipes.image_url,
+      })
+      .from(recipes)
+      .where(
+        or(
+          ilike(recipes.name, `%${search}%`),
+          exists(
+            db
+              .select({ id: ingredients.recipe_id })
+              .from(ingredients)
+              .where(
+                and(
+                  eq(ingredients.recipe_id, recipes.id),
+                  ilike(ingredients.ingredient, `%${search}%`),
+                ),
+              ),
+          ),
+        ),
+      )
+      .orderBy(desc(recipes.created_at));
+
+    return data;
+  } catch (error) {
+    console.log(error);
+    throw error;
+  }
+}
+
+export async function deleteRecipe(recipeId: string) {
+  const { userId } = await auth();
+
+  try {
+    const recipeBelongsToUser = await db.query.recipes.findFirst({
+      where: and(eq(recipes.user_id, userId!), eq(recipes.id, recipeId)),
+      columns: {
+        id: true,
+      },
+    });
+
+    if (!recipeBelongsToUser) {
+      throw new Error("UNAUTHORIZED");
+    }
+
+    await db.delete(recipes).where(eq(recipes.id, recipeBelongsToUser.id));
+
+    revalidatePath("/profile");
   } catch (error) {
     console.log(error);
     throw error;

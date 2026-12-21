@@ -12,7 +12,7 @@ export default async function CategoryPage({
 
   return (
     <div>
-      <PageHeader title={category} />
+      <PageHeader title={category} capitalize />
       <RecipesGrid recipes={data} />
     </div>
   );
