@@ -6,7 +6,7 @@ import { ChevronRight } from "lucide-react";
 
 export default function Nav() {
   return (
-    <nav className="flex items-center gap-2.5">
+    <nav className="hidden lg:flex items-center gap-2.5">
       <Link href="/">
         <Button variant="link">Home</Button>
       </Link>

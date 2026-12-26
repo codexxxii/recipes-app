@@ -20,8 +20,8 @@ export default async function RecipePage({
   return (
     <div>
       <PageHeader title={data.name} />
-      <div className="w-full h-100 border-b border-b-zinc-200 flex">
-        <div className="w-1/2 h-full border-r border-r-zinc-200 relative">
+      <div className="w-full lg:h-100 border-b border-b-zinc-200 lg:flex">
+        <div className="w-full lg:w-1/2 h-100 lg:h-full lg:border-r border-r-zinc-200 relative">
           <Image
             src={data.image_url}
             alt={data.name}
@@ -29,7 +29,7 @@ export default async function RecipePage({
             className="object-cover"
           />
         </div>
-        <div className="w-1/2 h-full flex flex-col">
+        <div className="w-full lg:w-1/2 h-100 lg:h-full flex flex-col">
           <div className="w-full h-[calc(100%/6)] px-5 flex justify-between items-center border-b  border-b-zinc-200">
             <p>Prep time</p>
             <p>
@@ -62,8 +62,8 @@ export default async function RecipePage({
           </div>
         </div>
       </div>
-      <div className="w-full flex min-h-[calc(100vh-568px)]">
-        <div className="w-1/2 border-r border-r-zinc-200">
+      <div className="w-full lg:flex min-h-[calc(100vh-568px)]">
+        <div className="w-full lg:w-1/2 lg:border-r border-r-zinc-200 border-b border-b-zinc-200 lg:border-b-0">
           <div className="w-full h-14 px-5 flex justify-start items-center border-b border-b-zinc-200">
             <p className="text-3xl font-semibold tracking-tighter">
               Ingredients
@@ -79,7 +79,7 @@ export default async function RecipePage({
             ))}
           </div>
         </div>
-        <div className="w-1/2">
+        <div className="w-full lg:w-1/2">
           <div className="w-full h-14 px-5 flex justify-start items-center border-b border-b-zinc-200">
             <p className="text-3xl font-semibold tracking-tighter">
               Instructions

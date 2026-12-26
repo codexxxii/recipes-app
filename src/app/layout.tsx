@@ -7,6 +7,7 @@ import MaxWidthWrapper from "@/components/ui/max-width-wrapper";
 import Link from "next/link";
 import Toaster from "@/components/ui/sonner";
 import Nav from "@/components/ui/nav";
+import MenuButton from "@/components/ui/menu-button";
 
 const googleSans = Google_Sans({
   subsets: ["latin"],
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 Foodbase
               </Link>
               <Nav />
+              <MenuButton />
             </MaxWidthWrapper>
           </header>
           <MaxWidthWrapper className="min-h-[calc(100vh-72px)] lg:border-x border-x-zinc-200">

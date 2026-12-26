@@ -11,7 +11,7 @@ export default function PageHeader({
   component?: React.ReactNode;
 }) {
   return (
-    <div className="w-full h-24 border-b border-b-zinc-200 px-5 flex justify-between items-center">
+    <div className="w-full min-h-24 py-5 border-b border-b-zinc-200 px-5 flex justify-between items-center">
       <p
         className={cn(
           "text-5xl font-semibold tracking-tighter",
